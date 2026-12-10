@@ -21,26 +21,29 @@
   <nav class="liens">
     <a class="pilule" id="ouvrir" href="#">Ouvrir dans Somedear</a>
     <a class="pilule" id="appstore" href="#" hidden>Télécharger sur l'App Store</a>
-    <a class="pilule" id="googleplay" href="#" hidden>Télécharger sur Google Play</a>
   </nav>
 
-  <p class="maj" style="margin-top: 24px">
-    Pas encore Somedear ? Installe-la, puis touche à nouveau le lien reçu.
+  <p class="maj" id="aide" style="margin-top: 24px">
+    Somedear est une appli pour iPhone. Pas encore installée ? Installe-la, puis touche à nouveau le lien reçu.
   </p>
 </main>
 
 <script>
-  // Adresses des fiches de l'appli, à remplir une fois l'appli publiée.
+  // Adresse de la fiche de l'appli, à remplir une fois l'appli publiée.
   var APP_STORE = '';
-  var GOOGLE_PLAY = '';
 
   var d = new URLSearchParams(location.hash.slice(1)).get('d');
   var ouvrir = document.getElementById('ouvrir');
 
   if (APP_STORE) { var a = document.getElementById('appstore'); a.href = APP_STORE; a.hidden = false; }
-  if (GOOGLE_PLAY) { var g = document.getElementById('googleplay'); g.href = GOOGLE_PLAY; g.hidden = false; }
 
-  if (d && /^[A-Za-z0-9_-]+$/.test(d)) {
+  if (/Android/i.test(navigator.userAgent)) {
+    // Somedear n'existe que sur iPhone : sur Android, on l'explique au lieu d'essayer de l'ouvrir.
+    document.getElementById('message').textContent =
+      "Somedear existe seulement sur iPhone. Ouvre ce lien sur un iPhone pour découvrir ce que tu as reçu.";
+    document.getElementById('aide').hidden = true;
+    ouvrir.hidden = true;
+  } else if (d && /^[A-Za-z0-9_-]+$/.test(d)) {
     var lienAppli = 'somedear://recu?d=' + d;
     ouvrir.href = lienAppli;
     location.href = lienAppli; // essaie d'ouvrir l'appli tout de suite

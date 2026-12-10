@@ -84,3 +84,6 @@ a { color: #6F3B20; }
 }
 
 footer { color: #543C31; font-size: 14px; margin-top: 32px; text-align: center; }
+
+/* Les éléments cachés le restent, même les boutons en pilule. */
+[hidden] { display: none !important; }
