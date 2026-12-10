@@ -1,0 +1,86 @@
+/* Pages légales de Somedear : mêmes couleurs et polices que l'appli (thème Marron clair). */
+@font-face { font-family: 'Fraunces'; src: url('polices/Fraunces_500Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Fraunces'; src: url('polices/Fraunces_400Regular_Italic.ttf'); font-style: italic; }
+@font-face { font-family: 'Manrope'; src: url('polices/Manrope_400Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Manrope'; src: url('polices/Manrope_700Bold.ttf'); font-weight: 700; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #D8BFA8;
+  color: #2E1F18;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.marque {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  color: #6F3B20;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 16px 0 4px;
+}
+
+.maj { color: #543C31; font-size: 14px; margin: 0 0 24px; }
+
+.carte {
+  background: #EEDFD0;
+  border: 1px solid #C4A68F;
+  border-radius: 22px;
+  padding: 8px 24px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+  margin: 20px 0 8px;
+}
+
+p, li { color: #2E1F18; }
+ul { padding-left: 20px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 700; }
+
+a { color: #6F3B20; }
+
+.essentiel {
+  background: #6F3B20;
+  color: #FFF8F2;
+  border-radius: 22px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.essentiel p, .essentiel li { color: #FFF8F2; }
+.essentiel h2 { margin-top: 0; }
+
+.liens { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.pilule {
+  display: block;
+  background: #EEDFD0;
+  border: 1px solid #C4A68F;
+  border-radius: 999px;
+  padding: 15px 24px;
+  color: #2E1F18;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+footer { color: #543C31; font-size: 14px; margin-top: 32px; text-align: center; }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tu as reçu quelque chose sur Somedear</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  Page ouverte par les liens « Envoyer à un ami » de l'appli : …/recu.html#d=CONTENU
+  Le contenu (la phrase ou la lettre) est après le « # » : il n'est jamais envoyé au site,
+  il reste dans le navigateur, qui le passe directement à l'appli (somedear://recu?d=CONTENU).
+-->
+<main style="text-align: center">
+  <a class="marque" href="index.html">Somedear</a>
+  <h1>Quelqu'un pense à toi</h1>
+  <p class="maj" id="message">Somedear va s'ouvrir pour te le montrer.</p>
+
+  <nav class="liens">
+    <a class="pilule" id="ouvrir" href="#">Ouvrir dans Somedear</a>
+    <a class="pilule" id="appstore" href="#" hidden>Télécharger sur l'App Store</a>
+    <a class="pilule" id="googleplay" href="#" hidden>Télécharger sur Google Play</a>
+  </nav>
+
+  <p class="maj" style="margin-top: 24px">
+    Pas encore Somedear ? Installe-la, puis touche à nouveau le lien reçu.
+  </p>
+</main>
+
+<script>
+  // Adresses des fiches de l'appli, à remplir une fois l'appli publiée.
+  var APP_STORE = '';
+  var GOOGLE_PLAY = '';
+
+  var d = new URLSearchParams(location.hash.slice(1)).get('d');
+  var ouvrir = document.getElementById('ouvrir');
+
+  if (APP_STORE) { var a = document.getElementById('appstore'); a.href = APP_STORE; a.hidden = false; }
+  if (GOOGLE_PLAY) { var g = document.getElementById('googleplay'); g.href = GOOGLE_PLAY; g.hidden = false; }
+
+  if (d && /^[A-Za-z0-9_-]+$/.test(d)) {
+    var lienAppli = 'somedear://recu?d=' + d;
+    ouvrir.href = lienAppli;
+    location.href = lienAppli; // essaie d'ouvrir l'appli tout de suite
+  } else {
+    document.getElementById('message').textContent =
+      "Ce lien ne marche pas. Il a peut-être été coupé en chemin : demande à ton ami de te le renvoyer.";
+    ouvrir.hidden = true;
+  }
+</script>
+</body>
+</html>
